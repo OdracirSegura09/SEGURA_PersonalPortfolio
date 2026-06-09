@@ -1,0 +1,83 @@
+﻿@model IEnumerable<SEGURA_PersonalPortfolio.Models.Project>
+
+@{
+    ViewData["Title"] = "My Projects";
+}
+
+<div class="text-center mb-5">
+
+    ```
+    <h1 class="display-4 fw-bold">My Projects</h1>
+
+    <p class="lead text-muted">
+        A collection of my ASP.NET Core and web development projects.
+    </p>
+
+    <a asp-action="Create" class="btn btn-primary btn-lg">
+        + Add New Project
+    </a>
+    ```
+
+</div>
+
+<div class="row">
+
+    ```
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 mb-4">
+
+            <div class="card h-100 shadow">
+
+                @if (!string.IsNullOrEmpty(item.ImageUrl))
+                {
+                    <img src="@item.ImageUrl"
+                         class="card-img-top"
+                         alt="@item.Title" />
+                }
+
+                <div class="card-body">
+
+                    <h4 class="card-title fw-bold">
+                        @item.Title
+                    </h4>
+
+                    <p class="card-text">
+                        @item.Description
+                    </p>
+
+                    <span class="badge bg-primary">
+                        @item.Technologies
+                    </span>
+
+                </div>
+
+                <div class="card-footer bg-white border-0">
+
+                    <a asp-action="Details"
+                           asp-route-id="@item.Id"
+                           class="btn btn-outline-primary">
+                        View
+                    </a>
+
+                    <a asp-action="Edit"
+                           asp-route-id="@item.Id"
+                           class="btn btn-warning">
+                        Edit
+                    </a>
+
+                    <a asp-action="Delete"
+                           asp-route-id="@item.Id"
+                           class="btn btn-danger">
+                        Delete
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+    ```
+
+</div>
